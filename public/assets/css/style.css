@@ -1,0 +1,1199 @@
+/* ==========================================================================
+   SIMASET — Modern Swiss Minimalist & Progressive Design System
+   Framework CSS: Bootstrap 5.3 Companion (tanpa framework CSS lain)
+   Palet resmi: Primary #2563EB, Dark #0F172A, Secondary #64748B,
+                Border #E2E8F0, Background #F8FAFC, Surface #FFFFFF
+   ========================================================================== */
+
+:root {
+    --simaset-primary: #2563EB;
+    --simaset-primary-hover: #1D4ED8;
+    --simaset-primary-soft: #EFF6FF;
+    --simaset-primary-ring: rgba(37, 99, 235, 0.16);
+    --simaset-dark: #0F172A;
+    --simaset-ink-muted: #475569;
+    --simaset-secondary: #64748B;
+    --simaset-border: #E2E8F0;
+    --simaset-border-strong: #CBD5E1;
+    --simaset-bg: #F8FAFC;
+    --simaset-surface: #FFFFFF;
+    --simaset-surface-subtle: #F1F5F9;
+    --simaset-danger: #DC2626;
+    --simaset-danger-soft: #FEF2F2;
+    --simaset-success: #059669;
+    --simaset-success-soft: #ECFDF5;
+    --simaset-warning: #D97706;
+    --simaset-warning-soft: #FFFBEB;
+    --simaset-sidebar-w: 256px;
+    --simaset-sidebar-collapsed-w: 76px;
+    --simaset-radius-sm: 8px;
+    --simaset-radius-md: 12px;
+    --simaset-radius-lg: 16px;
+    --simaset-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --simaset-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --simaset-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Typography & Canvas */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--simaset-bg);
+    color: var(--simaset-dark);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    letter-spacing: -0.025em;
+    color: var(--simaset-dark);
+}
+
+.font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+
+/* Accessible Focus Rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--simaset-primary);
+    outline-offset: 2px;
+}
+
+/* Bootstrap 5 Button Token Overrides */
+.btn {
+    border-radius: var(--simaset-radius-sm);
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: background-color 160ms var(--simaset-ease),
+        border-color 160ms var(--simaset-ease),
+        color 160ms var(--simaset-ease),
+        transform 120ms var(--simaset-ease);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--simaset-primary);
+    --bs-btn-border-color: var(--simaset-primary);
+    --bs-btn-hover-bg: var(--simaset-primary-hover);
+    --bs-btn-hover-border-color: var(--simaset-primary-hover);
+    --bs-btn-active-bg: #1E40AF;
+    --bs-btn-active-border-color: #1E40AF;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.btn-dark {
+    --bs-btn-bg: var(--simaset-dark);
+    --bs-btn-border-color: var(--simaset-dark);
+    --bs-btn-hover-bg: #1E293B;
+    --bs-btn-hover-border-color: #1E293B;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--simaset-ink-muted);
+    --bs-btn-border-color: var(--simaset-border);
+    --bs-btn-hover-bg: var(--simaset-surface-subtle);
+    --bs-btn-hover-border-color: var(--simaset-border-strong);
+    --bs-btn-hover-color: var(--simaset-dark);
+    background-color: var(--simaset-surface);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--simaset-primary);
+    --bs-btn-border-color: #BFDBFE;
+    --bs-btn-hover-bg: var(--simaset-primary);
+    --bs-btn-hover-border-color: var(--simaset-primary);
+    background-color: var(--simaset-surface);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--simaset-danger);
+    --bs-btn-border-color: #FECACA;
+    --bs-btn-hover-bg: var(--simaset-danger);
+    --bs-btn-hover-border-color: var(--simaset-danger);
+    background-color: var(--simaset-surface);
+}
+
+/* ==========================================================================
+   App Shell: Light Architectural Rail + Frosted Sticky Topbar
+   ========================================================================== */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    width: var(--simaset-sidebar-w);
+    background-color: var(--simaset-surface);
+    border-right: 1px solid var(--simaset-border);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: width 220ms var(--simaset-ease);
+    z-index: 1030;
+}
+
+.sidebar-brand-row {
+    padding: 1.15rem 1.1rem;
+    border-bottom: 1px solid var(--simaset-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 68px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--simaset-dark);
+    min-width: 0;
+}
+
+.sidebar-brand-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--simaset-dark);
+}
+
+.sidebar-brand-sub {
+    font-size: 0.72rem;
+    color: var(--simaset-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-collapse-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--simaset-border);
+    background-color: var(--simaset-surface);
+    color: var(--simaset-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sidebar-collapse-btn:hover {
+    background-color: var(--simaset-surface-subtle);
+    color: var(--simaset-dark);
+}
+
+.sidebar-nav {
+    padding: 1rem 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--simaset-secondary);
+    padding: 0.65rem 0.75rem 0.35rem;
+    white-space: nowrap;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.2rem;
+    border-radius: 9px;
+    color: var(--simaset-ink-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.885rem;
+    min-height: 42px;
+    transition: background-color 150ms ease, color 150ms ease;
+    position: relative;
+}
+
+.sidebar-link:hover {
+    background-color: var(--simaset-bg);
+    color: var(--simaset-dark);
+}
+
+.sidebar-link.active {
+    background-color: var(--simaset-primary-soft);
+    color: var(--simaset-primary);
+    font-weight: 600;
+}
+
+.sidebar-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--simaset-primary);
+}
+
+.sidebar-link i {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid var(--simaset-border);
+    background-color: var(--simaset-bg);
+}
+
+.sidebar-status-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--simaset-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--simaset-success);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    flex-shrink: 0;
+}
+
+/* Desktop Collapsed Rail State */
+body.sidebar-collapsed .app-sidebar {
+    width: var(--simaset-sidebar-collapsed-w);
+}
+
+body.sidebar-collapsed .sidebar-brand-text,
+body.sidebar-collapsed .sidebar-section-label,
+body.sidebar-collapsed .sidebar-link span,
+body.sidebar-collapsed .sidebar-status-text {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar-brand-row {
+    justify-content: center;
+    padding: 1.15rem 0.5rem;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+body.sidebar-collapsed .sidebar-link {
+    justify-content: center;
+    padding: 0.6rem;
+}
+
+body.sidebar-collapsed .sidebar-status-card {
+    justify-content: center;
+}
+
+body.sidebar-collapsed .sidebar-collapse-btn i {
+    transform: rotate(180deg);
+}
+
+/* Main Content Area */
+.app-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Frosted Minimalist Topbar */
+.app-topbar {
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--simaset-border);
+    padding: 0.85rem 1.75rem;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.topbar-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--simaset-dark);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.topbar-subtitle {
+    font-size: 0.8rem;
+    color: var(--simaset-secondary);
+    margin: 0.1rem 0 0;
+}
+
+.admin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background-color: var(--simaset-surface);
+    border: 1px solid var(--simaset-border);
+    color: var(--simaset-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.admin-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--simaset-dark);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Workspace Container */
+.app-content {
+    padding: 1.75rem;
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    animation: simasetFadeIn 220ms var(--simaset-ease) both;
+}
+
+@keyframes simasetFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Breadcrumb Navigation */
+.simaset-breadcrumb {
+    font-size: 0.82rem;
+    margin-bottom: 1rem;
+}
+
+.simaset-breadcrumb .breadcrumb-item a {
+    color: var(--simaset-secondary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.simaset-breadcrumb .breadcrumb-item a:hover {
+    color: var(--simaset-primary);
+}
+
+.simaset-breadcrumb .breadcrumb-item.active {
+    color: var(--simaset-dark);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Unified Architectural Metric Strip (Swiss Precision KPI)
+   ========================================================================== */
+.metric-strip {
+    background-color: var(--simaset-surface);
+    border: 1px solid var(--simaset-border);
+    border-radius: var(--simaset-radius-lg);
+    box-shadow: var(--simaset-shadow-xs);
+    overflow: hidden;
+}
+
+.metric-cell {
+    padding: 1.35rem 1.5rem;
+    height: 100%;
+    position: relative;
+    transition: background-color 160ms ease;
+}
+
+.metric-cell:hover {
+    background-color: #FAFBFD;
+}
+
+@media (min-width: 1200px) {
+    .metric-cell-col:not(:last-child) .metric-cell {
+        border-right: 1px solid var(--simaset-border);
+    }
+}
+
+@media (min-width: 576px) and (max-width: 1199.98px) {
+    .metric-cell-col:nth-child(odd) .metric-cell {
+        border-right: 1px solid var(--simaset-border);
+    }
+
+    .metric-cell-col:nth-child(1) .metric-cell,
+    .metric-cell-col:nth-child(2) .metric-cell {
+        border-bottom: 1px solid var(--simaset-border);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .metric-cell-col:not(:last-child) .metric-cell {
+        border-bottom: 1px solid var(--simaset-border);
+    }
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+.metric-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--simaset-secondary);
+}
+
+.metric-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.98rem;
+}
+
+.metric-icon-primary {
+    background-color: var(--simaset-primary-soft);
+    color: var(--simaset-primary);
+}
+
+.metric-icon-dark {
+    background-color: var(--simaset-surface-subtle);
+    color: var(--simaset-dark);
+}
+
+.metric-icon-warning {
+    background-color: var(--simaset-warning-soft);
+    color: var(--simaset-warning);
+}
+
+.metric-icon-success {
+    background-color: var(--simaset-success-soft);
+    color: var(--simaset-success);
+}
+
+.metric-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--simaset-dark);
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+}
+
+.metric-foot {
+    font-size: 0.78rem;
+    color: var(--simaset-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.metric-link {
+    color: var(--simaset-primary);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.metric-link:hover {
+    color: var(--simaset-primary-hover);
+    text-decoration: underline;
+}
+
+/* Inventory Health Progress Bar & KPI Micro Charts */
+.health-progress {
+    height: 5px;
+    background-color: var(--simaset-surface-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.55rem;
+}
+
+.health-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--simaset-success);
+    transition: width 350ms var(--simaset-ease);
+}
+
+.kpi-chart-wrap {
+    position: relative;
+    min-height: 68px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.kpi-chart-svg {
+    width: 100%;
+    height: 54px;
+    display: block;
+    overflow: visible;
+}
+
+.kpi-chart-bar,
+.kpi-chart-dot,
+.kpi-donut-seg {
+    cursor: pointer;
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.kpi-chart-bar:hover,
+.kpi-chart-bar:focus,
+.kpi-chart-dot:hover,
+.kpi-chart-dot:focus,
+.kpi-donut-seg:hover,
+.kpi-donut-seg:focus {
+    opacity: 0.78;
+    outline: none;
+}
+
+.kpi-donut-layout {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.kpi-donut-svg {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.kpi-donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.kpi-legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.73rem;
+    color: var(--simaset-ink-muted);
+    line-height: 1.2;
+}
+
+.kpi-legend-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.kpi-legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.kpi-chart-empty {
+    width: 100%;
+    height: 50px;
+    border-top: 1px dashed var(--simaset-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--simaset-secondary);
+}
+
+.kpi-chart-tooltip {
+    position: absolute;
+    bottom: calc(100% - 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--simaset-dark);
+    color: #FFFFFF;
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 120ms ease;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.kpi-chart-tooltip.visible {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Progressive View Switcher & Filter Pills
+   ========================================================================== */
+.segmented-control {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--simaset-surface);
+    border: 1px solid var(--simaset-border);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.segmented-btn {
+    border: none;
+    background: transparent;
+    color: var(--simaset-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.42rem 0.9rem;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background-color 150ms ease, color 150ms ease;
+    min-height: 36px;
+}
+
+.segmented-btn:hover {
+    color: var(--simaset-dark);
+}
+
+.segmented-btn.active {
+    background-color: var(--simaset-dark);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.segmented-count {
+    font-size: 0.72rem;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    background-color: rgba(100, 116, 139, 0.14);
+}
+
+.segmented-btn.active .segmented-count {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+}
+
+/* ==========================================================================
+   Surface Cards & Modern Data Tables
+   ========================================================================== */
+.simaset-card {
+    background-color: var(--simaset-surface);
+    border: 1px solid var(--simaset-border);
+    border-radius: var(--simaset-radius-lg);
+    box-shadow: var(--simaset-shadow-xs);
+    overflow: hidden;
+}
+
+.simaset-card-header {
+    padding: 1.15rem 1.4rem;
+    background-color: var(--simaset-surface);
+    border-bottom: 1px solid var(--simaset-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.simaset-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--simaset-dark);
+    margin: 0 0 0.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.simaset-card-header>div:first-child {
+    min-width: 0;
+}
+
+.count-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--simaset-surface-subtle);
+    color: var(--simaset-ink-muted);
+}
+
+/* Search Input with Keyboard Shortcut Hint */
+.search-box {
+    position: relative;
+    min-width: 215px;
+    max-width: 260px;
+}
+
+.search-box .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--simaset-secondary);
+    pointer-events: none;
+    font-size: 0.85rem;
+}
+
+.search-box input {
+    padding-left: 2.1rem;
+    padding-right: 2.1rem;
+    min-height: 38px;
+    font-size: 0.84rem;
+    border-radius: 9px;
+    background-color: var(--simaset-bg);
+    border: 1px solid var(--simaset-border);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.search-box input:focus {
+    background-color: var(--simaset-surface);
+    border-color: var(--simaset-primary);
+    box-shadow: 0 0 0 3px var(--simaset-primary-ring);
+}
+
+.search-kbd {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--simaset-secondary);
+    background-color: var(--simaset-surface);
+    border: 1px solid var(--simaset-border);
+    border-radius: 5px;
+    padding: 0.05rem 0.35rem;
+    pointer-events: none;
+}
+
+/* Data Table */
+.simaset-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.simaset-table thead th {
+    background-color: #FAFBFD;
+    color: var(--simaset-secondary);
+    font-weight: 600;
+    font-size: 0.78rem;
+    border-bottom: 1px solid var(--simaset-border);
+    padding: 0.8rem 1.2rem;
+    white-space: nowrap;
+}
+
+.simaset-table thead th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: color 140ms ease;
+}
+
+.simaset-table thead th.sortable:hover {
+    color: var(--simaset-dark);
+}
+
+.sort-indicator {
+    margin-left: 0.25rem;
+    font-size: 0.72rem;
+    opacity: 0.45;
+}
+
+th.sort-asc .sort-indicator,
+th.sort-desc .sort-indicator {
+    opacity: 1;
+    color: var(--simaset-primary);
+}
+
+.simaset-table tbody td {
+    padding: 0.9rem 1.2rem;
+    border-color: #F1F5F9;
+    color: var(--simaset-dark);
+}
+
+.simaset-table tbody tr {
+    transition: background-color 130ms ease;
+}
+
+.simaset-table tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+.simaset-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* User Initials Avatar */
+.entity-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--simaset-primary-soft);
+    color: var(--simaset-primary);
+    border: 1px solid #DBEAFE;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.entity-avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+    border-radius: 14px;
+}
+
+/* Status Pill with Semantic Dot */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.status-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Stock Micro Bar inside Table */
+.stock-meter {
+    width: 52px;
+    height: 4px;
+    background-color: var(--simaset-surface-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.stock-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+/* Compact Action Controls */
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.btn-action {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0.35rem 0.62rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.32rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+/* Empty State */
+.empty-state {
+    padding: 3.25rem 1.5rem;
+    text-align: center;
+    color: var(--simaset-secondary);
+}
+
+.empty-state-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    border-radius: 14px;
+    background-color: var(--simaset-bg);
+    border: 1px dashed var(--simaset-border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    color: var(--simaset-secondary);
+}
+
+/* ==========================================================================
+   Progressive Forms & Focusable Error Summary
+   ========================================================================== */
+.error-summary {
+    background-color: var(--simaset-danger-soft);
+    border: 1px solid #FECACA;
+    border-left: 4px solid var(--simaset-danger);
+    border-radius: var(--simaset-radius-md);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.35rem;
+}
+
+.error-summary-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #991B1B;
+    margin-bottom: 0.45rem;
+}
+
+.error-summary ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.85rem;
+}
+
+.error-summary a {
+    color: #B91C1C;
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--simaset-dark);
+    font-size: 0.86rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-control {
+    border-color: var(--simaset-border);
+    border-radius: 9px;
+    min-height: 44px;
+    padding: 0.55rem 0.9rem;
+    color: var(--simaset-dark);
+    font-size: 0.92rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-control:focus {
+    border-color: var(--simaset-primary);
+    box-shadow: 0 0 0 3.5px var(--simaset-primary-ring);
+}
+
+.form-control.is-invalid {
+    border-color: var(--simaset-danger);
+}
+
+.form-text {
+    font-size: 0.78rem;
+    color: var(--simaset-secondary);
+}
+
+.char-counter {
+    font-size: 0.74rem;
+    color: var(--simaset-secondary);
+}
+
+/* Live Product Estimation Preview Box */
+.live-preview-box {
+    background-color: var(--simaset-bg);
+    border: 1px solid var(--simaset-border);
+    border-radius: var(--simaset-radius-md);
+    padding: 0.95rem 1.1rem;
+}
+
+/* ==========================================================================
+   Editorial Detail Page
+   ========================================================================== */
+.detail-hero {
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--simaset-border);
+    background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%);
+}
+
+.detail-stat-tile {
+    background-color: var(--simaset-bg);
+    border: 1px solid var(--simaset-border);
+    border-radius: var(--simaset-radius-md);
+    padding: 0.95rem 1.1rem;
+    height: 100%;
+}
+
+.detail-row {
+    padding: 0.95rem 0;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 0.84rem;
+    color: var(--simaset-secondary);
+    font-weight: 500;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: var(--simaset-dark);
+}
+
+/* ==========================================================================
+   Mobile Offcanvas & Footer
+   ========================================================================== */
+.offcanvas-simaset {
+    background-color: var(--simaset-surface);
+    color: var(--simaset-dark);
+    max-width: 280px;
+    border-right: 1px solid var(--simaset-border);
+}
+
+.app-footer {
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--simaset-border);
+    background-color: var(--simaset-surface);
+    color: var(--simaset-secondary);
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Custom SweetAlert2 Swiss Minimalist Theme
+   ========================================================================== */
+.swal2-popup.simaset-swal-popup {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    border-radius: 16px;
+    border: 1px solid var(--simaset-border);
+    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.16);
+    padding: 1.65rem 1.5rem 1.5rem;
+}
+
+.swal2-title.simaset-swal-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--simaset-dark);
+    letter-spacing: -0.02em;
+}
+
+.swal2-html-container.simaset-swal-text {
+    font-size: 0.9rem;
+    color: var(--simaset-ink-muted);
+    line-height: 1.55;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet <= 991px, Mobile <= 575px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        display: none;
+    }
+
+    .app-topbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .app-content {
+        padding: 1.1rem 1rem;
+    }
+
+    .app-footer {
+        padding: 0.9rem 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-chip {
+        padding: 0.25rem;
+    }
+
+    .simaset-card-header {
+        padding: 1rem;
+    }
+
+    .simaset-table thead th,
+    .simaset-table tbody td {
+        padding: 0.75rem 0.85rem;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: none;
+    }
+
+    .btn-action {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .metric-value {
+        font-size: 1.42rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
